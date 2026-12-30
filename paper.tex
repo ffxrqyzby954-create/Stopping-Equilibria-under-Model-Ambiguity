@@ -1,0 +1,186 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Stopping under model ambiguity]{An optimal stopping equilibrium that fails every positive delay test}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{60G40, 91G80}
+\keywords{Optimal stopping, model ambiguity, strong equilibrium, time inconsistency,
+geometric Brownian motion}
+\begin{document}
+\begin{abstract}
+A decision maker evaluates a stopping rule by averaging its expected
+discounted payoffs under two geometric Brownian motions. We prove that
+the fixed-point equilibria for a linear reward are exactly the dense stopping
+sets. The unique closed equilibrium is therefore optimal. At every state,
+however, any positive deterministic delay strictly improves its payoff.
+The improvement is quadratic at zero.
+\end{abstract}
+\maketitle
+
+\section{The two models}
+
+An optimal equilibrium dominates other equilibria. A strong equilibrium
+must also resist a deviation that postpones stopping for a short time.
+Huang and Yu \cite[Remark 4.1]{HY} discuss the relation between these
+requirements for diffusions. Results for time-inconsistent discounting
+under a single diffusion law appear in \cite{BWZ}. Here we consider
+exponential discounting and ambiguity over two fixed diffusion laws,
+in the general framework of \cite{HY}. Our payoff and ambiguity set
+differ from the particular put model in Section~4 of that paper.
+
+Let $I=(0,\infty)$, $r=1/2$ and $g(x)=x$. Fix $0<d<1/2$.
+Under the law labelled $m\in\{-d,d\}$, the process starts at $x\in I$ and
+\begin{equation}\label{eq:gbm}
+ \dd X_t=(1/2+m)X_t\dd t+X_t\dd B_t,\qquad X_t=x\exp(B_t+mt),
+\end{equation}
+where $B$ is standard Brownian motion. The coefficients are uniformly
+Lipschitz with linear growth and the volatility is positive in $I$.
+The two laws depend weakly continuously on $x$ by the explicit formula,
+so the graph of the model correspondence is Borel.
+The discounted payoff tends to zero almost surely under either law
+since $m<1/2$. We set the reward at an infinite stopping time to zero.
+
+For a universally measurable stopping set $R\subset I$ write
+\[
+ \tau=\inf\{t>0:X_t\in R\},\qquad
+ \tau_h=\inf\{t\ge h:X_t\in R\},\quad h>0.
+\]
+At ambiguity weight $1/2$ the mean of the two extreme expected rewards
+equals their arithmetic mean. Thus, writing $\E^m_x$ for expectation
+under \eqref{eq:gbm}, put
+\[
+ J(x,R)=\frac12\sum_{m\in\{-d,d\}}\E^m_x[e^{-r\tau}X_\tau]
+\]
+and define $J_h$ by replacing $\tau$ with $\tau_h$.
+The choice of $m$ remains fixed throughout each expectation.
+The equilibrium condition is
+\begin{equation}\label{eq:fixed}
+ R=\{g>J(\cdot,R)\}\cup\big(\{g=J(\cdot,R)\}\cap R\big).
+\end{equation}
+An equilibrium is optimal if $g\vee J(\cdot,R)$ dominates the corresponding
+function for every equilibrium. It is strong if, at each $x\in R$,
+$J_h(x,R)\le g(x)$ for all sufficiently small $h>0$.
+
+\begin{theorem}\label{thm}
+A universally measurable $R$ satisfies \eqref{eq:fixed} if and only if
+it is dense in $I$. Every equilibrium is optimal and $I$ is the unique
+relatively closed equilibrium. For every equilibrium, all $x\in I$ and all $h>0$,
+\begin{equation}\label{eq:delay}
+ J_h(x,R)=x\cosh(dh)>g(x).
+\end{equation}
+In particular there is no strong equilibrium.
+\end{theorem}
+
+\section{Exclusion of continuation intervals}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Set $Y=\log X$, $y=\log x$, and $A=\log R$. Under $m$ the process
+$Y$ is Brownian motion with drift $m$, started at $y$.
+Over every interval $(0,t)$ its range almost surely contains a
+neighbourhood of $y$, by immediate oscillation and continuity. This holds
+simultaneously for all $t>0$ by taking countably many rational $t$.
+Consequently $\tau=0$ almost surely if $y\in\overline A$.
+On a component of $\R\setminus\overline A$, the entrance time agrees
+almost surely with the first exit time from that component. Indeed, after
+any finite exit the process immediately visits $A$ in the sense of infima,
+by the strong Markov property at the exit point. This argument includes
+endpoints missing from $A$.
+
+Suppose first that there is a bounded component $(a,b)$. Write $L=b-a$
+and $z=y-a$. After dividing by $e^a$, the discounted exit expectation
+$F_m(z)$ solves
+\[
+ \tfrac12 F_m''+mF_m'-\tfrac12 F_m=0,\qquad F_m(0)=1,\quad F_m(L)=e^L.
+\]
+The formula follows by applying It\^o's formula up to exit to the discounted
+bounded solution. With $k=\sqrt{1+d^2}$, that solution is
+\[
+ F_m(z)=e^{-mz}
+ \frac{\sinh(k(L-z))+e^{(1+m)L}\sinh(kz)}{\sinh(kL)} .
+\]
+For $F=(F_d+F_{-d})/2$, differentiation at $L$ gives
+\[
+ \frac{F'(L)}{e^L}-1=\frac{kD(L)}{\sinh(kL)},\qquad
+ D(u)=\cosh(ku)-k^{-1}\sinh(ku)-e^{-u}\cosh(du).
+\]
+Here $D(0)=D'(0)=0$ and
+$D''-k^2D=2d e^{-u}\sinh(du)$. Hence
+\[
+ D(L)=\frac{2d}{k}\int_0^L\sinh(k(L-u))e^{-u}\sinh(du)\dd u>0 .
+\]
+Since $F(L)=e^L$ and $F'(L)>e^L$, we have $F(z)<e^z$ immediately to
+the left of $L$. Such points must belong to $A$ by \eqref{eq:fixed},
+contradicting the choice of the interval.
+
+For a component $(-\infty,b)$ the discounted exit reward under $m$ is
+$e^b\exp((k-m)(y-b))$. Its two-model average has left derivative
+$ke^b>e^b$ at $b$, again impossible. For a component $(a,\infty)$ the
+reward is $e^a\exp(-(k+m)(y-a))<e^y$ everywhere in the component.
+Both formulas follow by stopping the discounted exponential with exponent
+$k-m$ or $-k-m$, respectively, at the finite boundary. Before hitting, the
+stopped exponential is bounded and on non-hitting paths its discounted
+limit is zero. Finally $A=\varnothing$ would give $J=0<g$.
+
+Thus $A$ must be dense. Conversely, density gives $\tau=0$ almost surely
+at every state, and then $J=g$ proves \eqref{eq:fixed} and optimality.
+Only $I$ is both dense and relatively closed. Applying immediate oscillation
+from time $h$ yields $\tau_h=h$ almost surely for any dense set.
+Now $\E^m_x[e^{-h/2}X_h]=xe^{mh}$, which gives \eqref{eq:delay}.
+The improvement is $xd^2h^2/2+O(h^4)$, so its first derivative at zero
+vanishes.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BWZ} E.~Bayraktar, Z.~Wang and Z.~Zhou,
+\emph{Equilibria of time-inconsistent stopping for one-dimensional diffusion processes},
+\href{https://arxiv.org/abs/2201.07659}{arXiv:2201.07659}.
+\bibitem{HY} Y.-J.~Huang and X.~Yu, \emph{Optimal stopping under model ambiguity:
+a time-consistent equilibrium approach},
+\href{https://arxiv.org/abs/1906.01232v3}{arXiv:1906.01232v3}.
+\end{thebibliography}
+\end{document}
